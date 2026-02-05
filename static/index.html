@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SantAndreuPop - Tu comunidad</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#13c1ac">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="/static/cora_logo.png">
+</head>
+
+<body>
+    <header>
+        <div class="logo">SantAndreu<span>Pop</span></div>
+        <p>Tu barrio en tus manos</p>
+    </header>
+
+    <div class="container">
+        <a href="https://chat.whatsapp.com/invitation_link" class="whatsapp-community-btn">
+            <i class="fab fa-whatsapp"></i> Unirse al Grupo del Barrio
+        </a>
+
+        <div id="products-feed-container">
+            <div id="products-feed">
+                <!-- Products will be loaded here -->
+                <div class="loader">Cargando productos del barrio...</div>
+            </div>
+        </div>
+
+        <div id="zones-view" style="display:none;">
+            <h2 style="margin-bottom: 1rem; color: var(--primary-dark);">Zonas de Sant Andreu</h2>
+            <div id="zones-list">
+                <!-- Zones with maps will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <button class="fab" id="add-btn">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active" id="feed-link">
+            <i class="fas fa-home"></i><br>Feed
+        </a>
+        <a href="#" class="nav-item" id="services-link">
+            <i class="fas fa-handshake"></i><br>Servicios
+        </a>
+        <a href="#" class="nav-item" id="zones-link">
+            <i class="fas fa-map-marker-alt"></i><br>Zonas
+        </a>
+        <a href="#" class="nav-item" id="admin-link">
+            <i class="fas fa-user-shield"></i><br>Admin
+        </a>
+    </div>
+
+    <!-- Modal for Adding Product -->
+    <div id="add-modal" class="modal">
+        <div class="modal-content">
+            <h2>Subir Anuncio</h2>
+            <form id="product-form">
+                <div class="form-group">
+                    <label>¿Qué publicas?</label>
+                    <select id="item_type" required>
+                        <option value="product">Objeto (Venta/Regalo)</option>
+                        <option value="service">Servicio (Canguro, Clases...)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Título / Qué ofreces</label>
+                    <input type="text" id="title" required placeholder="Ej: Clases de Guitarra">
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Transacción</label>
+                    <select id="transaction_type" required>
+                        <option value="Regalo">Regalo (0€)</option>
+                        <option value="Venta">Venta</option>
+                        <option value="Trueque">Trueque</option>
+                    </select>
+                </div>
+                <div class="form-group" id="price-group" style="display:none;">
+                    <label>Precio (€)</label>
+                    <input type="number" id="price" value="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Zona de Sant Andreu</label>
+                    <select id="zone" required>
+                        <option value="Plaza Orfila">Plaza Orfila</option>
+                        <option value="Carrer Gran">Carrer Gran</option>
+                        <option value="La Sagrera">La Sagrera</option>
+                        <option value="Fabra i Puig">Fabra i Puig</option>
+                        <option value="Trinitat Vella">Trinitat Vella</option>
+                        <option value="Bon Pastor">Bon Pastor</option>
+                        <option value="Baró de Viver">Baró de Viver</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select id="category" required>
+                        <!-- Products -->
+                        <optgroup label="Objetos Pequeños">
+                            <option value="Ropa">Ropa / Moda</option>
+                            <option value="Electrónica">Electrónica pequeña</option>
+                            <option value="Libros">Libros / Cómics</option>
+                            <option value="Juguetes">Juguetes / Juegos</option>
+                            <option value="Accesorios">Accesorios / Otros</option>
+                            <option value="Hogar">Decoración pequeña</option>
+                        </optgroup>
+                        <!-- Services -->
+                        <optgroup label="Servicios" id="service-optgroup" style="display:none;">
+                            <option value="Canguro">Canguro / Babysitter</option>
+                            <option value="Clases">Clases Particulares</option>
+                            <option value="Limpieza">Limpieza de Hogar</option>
+                            <option value="Mascotas">Cuidado de Mascotas</option>
+                            <option value="Reparaciones">Pequeñas Reparaciones</option>
+                            <option value="Otros-Servicios">Otros Servicios</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Foto</label>
+                    <input type="file" id="image-file" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Tu WhatsApp</label>
+                    <input type="tel" id="contact_phone" required placeholder="+34 600 000 000">
+                </div>
+
+                <div class="form-group">
+                    <label>Verificación de Vecino (Sant Andreu)</label>
+                    <button type="button" id="verify-location-btn" class="btn-location">
+                        <i class="fas fa-location-crosshairs"></i> Verificar mi ubicación
+                    </button>
+                    <div id="verification-status" class="verification-status"></div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submit-ad-btn" disabled>Publicar Anuncio</button>
+                <button type="button" id="close-modal" class="btn-submit"
+                    style="background:#dfe6e9; color:#2d3436; margin-top:5px;">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
